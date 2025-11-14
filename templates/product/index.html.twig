@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block body %}
+<h1 class="mb-4 text-center">📦 Liste des produits</h1>
+
+<a href="{{ path('app_product_new') }}" class="btn btn-primary mb-3">➕ Nouveau produit</a>
+
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th>Catégorie</th>
+            <th class="text-center">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price|number_format(2, ',', ' ') }}</td>
+            <td>{{ product.stock }}</td>
+            <td>{{ product.category.name }}</td>
+            <td class="text-center">
+                <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-sm btn-outline-secondary">👁 Voir</a>
+                <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-sm btn-outline-primary">✏ Modifier</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6" class="text-center text-muted">Aucun produit trouvé</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

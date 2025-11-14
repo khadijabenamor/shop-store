@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<style>
+    .home-container {
+        max-width: 900px;
+        margin: 50px auto;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        display: inline-block;
+        width: 40%;
+        margin: 20px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #fff;
+    }
+
+    .btn-blue { background-color: #007bff; }
+    .btn-green { background-color: #28a745; }
+</style>
+
+<div class="home-container">
+    <h1>🏠 Bienvenue sur ta boutique Symfony</h1>
+    <p>Voici un aperçu de ta base de données :</p>
+
+    <div class="card">
+        <h2>🛍️ Produits</h2>
+        <p class="number">{{ products|length }}</p>
+        <a href="{{ path('app_product_index') }}" class="btn btn-blue">Voir les produits</a>
+    </div>
+
+    <div class="card">
+        <h2>📂 Catégories</h2>
+        <p class="number">{{ categories|length }}</p>
+        <a href="{{ path('app_category_index') }}" class="btn btn-green">Voir les catégories</a>
+    </div>
+</div>
+{% endblock %}

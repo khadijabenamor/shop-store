@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des clients{% endblock %}
+
+{% block body %}
+<style>
+    .customer-table-container {
+        max-width: 900px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .customer-table-container h1 {
+        margin-bottom: 30px;
+        color: #333;
+    }
+    .customer-table-container table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .customer-table-container th,
+    .customer-table-container td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+    .customer-table-container thead {
+        background-color: #007bff;
+        color: #fff;
+    }
+    .customer-table-container tbody tr:nth-child(even) {
+        background-color: #f5f5f5;
+    }
+    .customer-table-container .btn {
+        margin-right: 5px;
+    }
+</style>
+
+<div class="customer-table-container">
+    <h1 class="text-center">👥 Liste des clients</h1>
+
+   
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for customer in customers %}
+            <tr>
+                <td>{{ customer.id }}</td>
+                <td>{{ customer.email }}</td>
+               
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3" class="text-center text-muted">Aucun client trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

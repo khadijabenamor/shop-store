@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du client{% endblock %}
+
+{% block body %}
+<h1 class="mb-4 text-center">👤 Détails du client</h1>
+
+<table class="table table-bordered w-50 mx-auto">
+    <tr>
+        <th>ID</th>
+        <td>{{ customer.id }}</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>{{ customer.email }}</td>
+    </tr>
+    {# Ajoute d'autres champs si nécessaire #}
+</table>
+
+<div class="text-center mt-3">
+    <a href="{{ path('admin_customer_edit', {'id': customer.id}) }}" class="btn btn-primary">✏ Modifier</a>
+    <a href="{{ path('admin_customer_index') }}" class="btn btn-secondary">Retour à la liste</a>
+</div>
+{% endblock %}

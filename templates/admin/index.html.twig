@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Administration</h1>
+<p>Bienvenue, <strong>{{ app.user ? app.user.userIdentifier : 'invité' }}</strong>.</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <h5>Produits</h5>
+            <a href="{{ path('app_product_index') }}" class="btn btn-sm btn-primary mt-2">Gérer</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <h5>Catégories</h5>
+            <a href="{{ path('admin_category_index') }}" class="btn btn-sm btn-primary mt-2">Gérer</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <h5>Clients</h5>
+            <a href="{{ path('app_customer_index') }}" class="btn btn-sm btn-primary mt-2">Gérer</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

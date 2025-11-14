@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block body %}
+<h1>Dashboard Client</h1>
+<p>Bienvenue, {{ app.user.userIdentifier }}</p>
+
+<ul>
+    <li><a href="{{ path('app_product_index') }}">Voir les produits</a></li>
+</ul>
+{% endblock %}
